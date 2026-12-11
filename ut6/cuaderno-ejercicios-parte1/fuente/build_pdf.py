@@ -68,12 +68,14 @@ td:first-child,th:first-child{{text-align:left;font-weight:700;background:#f3f1e
 
 PIE = f"""
 <div style="width:100%;padding:0 17mm;font-family:Inter,sans-serif;-webkit-print-color-adjust:exact">
- <div style="display:flex;align-items:center;gap:8px;border:1px solid #1c1c1f22;border-radius:999px;padding:4px 14px 4px 4px;box-shadow:0 1px 3px #1c1c1f1a">
-  <img src="data:image/png;base64,{b64('avatar-mini.png')}" style="width:22px;height:22px;border-radius:50%">
-  <span style="font-size:8.5px;font-weight:700;color:#1c1c1f">Alberto Sánchez Cabanillas</span>
-  <span style="font-size:8px;color:#5d5d66;margin-left:6px">Docente de Comercio y Marketing</span>
-  <span style="margin-left:auto;font-size:7.5px;color:#5d5d66">CC BY-NC-ND 4.0</span>
-  <span class="pageNumber" style="font-size:10px;color:#1c1c1f;margin-left:10px"></span>
+ <div style="position:relative;width:100%">
+  <img src="data:image/png;base64,{b64('pie-apuntes.png')}" style="display:block;width:100%">
+  <div style="position:absolute;left:6.4%;right:3%;top:0;bottom:6%;display:flex;align-items:center;gap:7px">
+   <span style="font-size:8px;font-weight:700;color:#1c1c1f">Alberto Sánchez Cabanillas</span>
+   <span style="font-size:7.5px;color:#5d5d66;margin-left:5px">Docente de Comercio y Marketing</span>
+   <span style="margin-left:auto;font-size:7px;color:#5d5d66">CC BY-NC-ND 4.0</span>
+   <span class="pageNumber" style="font-size:9.5px;color:#1c1c1f;margin-left:9px"></span>
+  </div>
  </div>
 </div>"""
 
