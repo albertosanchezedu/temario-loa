@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>if(window.self!==window.top)document.documentElement.className+=" embed";</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UT6 · Cuaderno de ejercicios</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,6 +70,12 @@
 .cx .foot a{color:inherit;text-decoration:none;border-bottom:1px solid #1c1c1f33}
 .cx .foot a:hover{color:var(--orange);border-color:var(--orange)}
 
+/* dentro de Moodle (iframe): sin fondo propio, se funde con la página */
+html.embed body{background:transparent!important;background-image:none!important;padding:4px 2px 0!important}
+html.embed .cx{max-width:1060px;padding-bottom:24px}
+html.embed .toc{background:#fffffff2;backdrop-filter:none}
+html.embed .case{box-shadow:0 1px 2px #1c1c1f0a,0 10px 30px -22px #1c1c1f40}
+html.embed .q li{background:#f6f5f1}
 @media (max-width:640px){
   .cx{font-size:16px}
   .cx .hero{padding:0 0 0 20px;border-radius:22px;min-height:150px;gap:8px}
