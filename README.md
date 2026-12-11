@@ -11,14 +11,14 @@ La web queda en `https://albertosanchezedu.github.io/temario-loa/`.
 ```
 index.html                         Índice del temario
 img/                               Imágenes comunes (personaje de Alberto)
-ut6/cuaderno-ejercicios-parte1/    UT6 · Gestión de stocks · Cuaderno de ejercicios (parte 1)
+ut6/cuaderno-ejercicios/          UT6 · Gestión de stocks · Cuaderno de ejercicios
 ```
 
 ## Meterlo en un libro de Moodle
 Moodle quita los estilos al pegar HTML, así que se inserta con un iframe (Código fuente del capítulo):
 
 ```html
-<iframe src="https://albertosanchezedu.github.io/temario-loa/ut6/cuaderno-ejercicios-parte1/index.html"
+<iframe src="https://albertosanchezedu.github.io/temario-loa/ut6/cuaderno-ejercicios/index.html"
   title="UT6 · Cuaderno de ejercicios" style="width:100%;height:92vh;border:0;border-radius:28px;display:block;"></iframe>
 ```
 
@@ -33,6 +33,6 @@ Cada cuaderno tiene su PDF (estilo de los apuntes) junto a su `index.html`, y el
 Si cambias los enunciados en `index.html`, regenera el PDF:
 
 ```
-cd ut6/cuaderno-ejercicios-parte1/fuente && python3 build_pdf.py
+cd ut6/cuaderno-ejercicios/fuente && python3 build_pdf.py
 ```
 (Necesita Python con Playwright: `pip install playwright && playwright install chromium`.)
