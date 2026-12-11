@@ -10,9 +10,9 @@
 .cx{--bg:#f6f5f1;--text:#1c1c1f;--text-2:#2f2f35;--muted:#5d5d66;--line:#1c1c1f14;
   --orange:#ef8a3c;--navy:#2f4fa3;--green:#5f9a5c;--purple:#9b7be0;--pink:#d9667f;
   --fd:"Bricolage Grotesque","Inter",system-ui,sans-serif;--fb:"Inter",system-ui,sans-serif;
-  font-family:var(--fb);color:var(--text);background:var(--bg);line-height:1.55;font-size:17px;
+  font-family:var(--fb);color:var(--text);line-height:1.55;font-size:17px;
   -webkit-font-smoothing:antialiased;max-width:980px;margin:0 auto;padding:0 0 48px;
-  background-image:radial-gradient(520px 520px at 0% 0%,rgba(207,224,203,.55),transparent 70%),radial-gradient(480px 480px at 100% 30%,rgba(227,216,250,.5),transparent 70%),radial-gradient(520px 520px at 30% 100%,rgba(251,220,194,.5),transparent 70%)}
+}
 .cx *,.cx *::before,.cx *::after{box-sizing:border-box}
 .cx h1,.cx h2,.cx h3,.cx p,.cx ol{margin:0;padding:0}
 
@@ -28,9 +28,9 @@
 /* índice */
 .cx .toc{position:sticky;top:0;z-index:5;margin:22px 0 0;padding:8px;display:flex;flex-wrap:wrap;gap:6px;border-radius:999px;
   background:linear-gradient(#ffffffd9,#ffffffb3);border:1px solid #ffffffe6;box-shadow:inset 0 1px #fff,0 0 0 1px #1c1c1f12,0 12px 30px -16px #1c1c1f4d;backdrop-filter:blur(8px)}
-.cx .toc a{text-decoration:none;color:var(--text);font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;display:inline-flex;gap:8px;align-items:center}
+.cx .toc a{white-space:nowrap;text-decoration:none;color:var(--text);font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;display:inline-flex;gap:8px;align-items:center}
 .cx .toc a:hover{background:#1c1c1f0d}
-.cx .toc a i{width:9px;height:9px;border-radius:50%;background:var(--cc)}
+.cx .toc a i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--cc);color:#fff;font:800 13px/24px var(--fd);font-style:normal;text-align:center}
 
 /* bloque */
 .cx .block{margin-top:44px;scroll-margin-top:80px}
@@ -67,27 +67,39 @@
 .cx .foot a:hover{color:var(--orange);border-color:var(--orange)}
 
 @media (max-width:640px){
-  .cx{font-size:16px}.cx .hero{padding:0 20px;border-radius:22px;min-height:160px}.cx .hero .ht{padding:28px 0}.cx .hero img{width:110px;margin:0}
-  .cx .toc{border-radius:20px}.cx .case{padding:18px}.cx .bn{font-size:56px}
+  .cx{font-size:16px}
+  .cx .hero{padding:0 0 0 20px;border-radius:22px;min-height:150px;gap:8px}
+  .cx .hero .ht{padding:24px 0}
+  .cx .kicker{font-size:11px;letter-spacing:.1em}
+  .cx .hero h1{font-size:clamp(30px,9vw,40px)}
+  .cx .hero img{width:min(120px,30vw);margin:0}
+  .cx .toc{flex-wrap:nowrap;justify-content:space-between;padding:6px 10px}
+  .cx .toc a{padding:4px;font-size:0;gap:0}
+  .cx .toc a i{width:40px;height:40px;font-size:17px;line-height:40px}
+  .cx .case{padding:18px 16px;border-radius:16px}
+  .cx .q li{grid-template-columns:24px 1fr;padding:8px 12px}
+  .cx .bn{font-size:52px}.cx .bh{gap:12px}
+  .cx .foot{flex-direction:column}
 }
+@media (max-width:380px){.cx .q.row{grid-template-columns:1fr 1fr}}
 @media print{.cx{background:#fff;max-width:none}.cx .toc{display:none}.cx .case{break-inside:avoid;box-shadow:none}}
 </style>
 </head>
-<body style="margin:0;background:#f6f5f1;padding:20px 16px">
+<body style="margin:0;padding:20px 16px;background:#f6f5f1 fixed;background-image:radial-gradient(60vw 60vw at 0% 0%,rgba(207,224,203,.5),transparent 70%),radial-gradient(55vw 55vw at 100% 40%,rgba(227,216,250,.45),transparent 70%),radial-gradient(60vw 60vw at 30% 100%,rgba(251,220,194,.45),transparent 70%);background-attachment:fixed">
 <div class="cx">
 
 <header class="hero">
-  <div class="ht"><p class="kicker">Logística de Aprovisionamiento · UT6</p>
+  <div class="ht"><p class="kicker">LOA · UT6 · Gestión de stocks</p>
   <h1>Cuaderno de ejercicios</h1></div>
   <img src="../../img/alberto-cuaderno.png" alt="Alberto con su cuaderno">
 </header>
 
 <nav class="toc">
-  <a href="#b1" style="--cc:var(--orange)"><i></i>Tipos de stock</a>
-  <a href="#b2" style="--cc:var(--navy)"><i></i>Diente de sierra</a>
-  <a href="#b3" style="--cc:var(--green)"><i></i>Servicio y rotura</a>
-  <a href="#b4" style="--cc:var(--purple)"><i></i>Costes</a>
-  <a href="#b5" style="--cc:var(--pink)"><i></i>Clasificación ABC</a>
+  <a href="#b1" style="--cc:var(--orange)"><i>1</i>Tipos de stock</a>
+  <a href="#b2" style="--cc:var(--navy)"><i>2</i>Diente de sierra</a>
+  <a href="#b3" style="--cc:var(--green)"><i>3</i>Servicio y rotura</a>
+  <a href="#b4" style="--cc:var(--purple)"><i>4</i>Costes</a>
+  <a href="#b5" style="--cc:var(--pink)"><i>5</i>Clasificación ABC</a>
 </nav>
 
 <!-- 1 -->
