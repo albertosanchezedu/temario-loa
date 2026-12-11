@@ -12,15 +12,16 @@
   --orange:#ef8a3c;--navy:#2f4fa3;--green:#5f9a5c;--purple:#9b7be0;--pink:#d9667f;
   --fd:"Bricolage Grotesque","Inter",system-ui,sans-serif;--fb:"Inter",system-ui,sans-serif;
   font-family:var(--fb);color:var(--text);line-height:1.55;font-size:17px;
-  -webkit-font-smoothing:antialiased;max-width:980px;margin:0 auto;padding:0 0 48px;
+  -webkit-font-smoothing:antialiased;max-width:none;margin:0 auto;padding:0 0 48px;
 }
 .cx *,.cx *::before,.cx *::after{box-sizing:border-box}
 .cx h1,.cx h2,.cx h3,.cx p,.cx ol{margin:0;padding:0}
 
 /* portada */
 .cx .hero{background:linear-gradient(135deg,#ef8a3c 0%,#e06a1c 55%,#c9473a 100%);color:#fff;border-radius:28px;padding:0 40px;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px;min-height:220px}
-.cx .hero .ht{align-self:center;padding:40px 0}
-.cx .hero .av{position:relative;width:200px;margin-right:16px;align-self:end}
+.cx .hero .ht{align-self:center;padding:40px 0 40px clamp(0px,2vw,30px)}
+.cx .hero h1{font-size:clamp(38px,5vw,84px)}
+.cx .hero .av{position:relative;width:clamp(200px,15vw,270px);margin-right:16px;align-self:end}
 .cx .hero .av::before{content:"";position:absolute;left:-30%;right:-30%;top:5%;bottom:-20%;background:radial-gradient(closest-side,#ffd9b380,#ffb07a33 55%,transparent);pointer-events:none}
 .cx .hero .av::after{content:"";position:absolute;left:8%;right:8%;bottom:-14px;height:28px;background:radial-gradient(closest-side,#5a1a0866,transparent);pointer-events:none}
 .cx .hero .av img{position:relative;display:block;width:100%;height:auto;margin-top:18px}
@@ -70,9 +71,15 @@
 .cx .foot a{color:inherit;text-decoration:none;border-bottom:1px solid #1c1c1f33}
 .cx .foot a:hover{color:var(--orange);border-color:var(--orange)}
 
+@media (min-width:1400px){
+  .cx .block{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}
+  .cx .block .bh{grid-column:1/-1}
+  .cx .block .ex{grid-column:1/-1}
+  .cx .case{margin-bottom:18px}
+}
 /* dentro de Moodle (iframe): sin fondo propio, se funde con la página */
 html.embed body{background:transparent!important;background-image:none!important;padding:4px 2px 0!important}
-html.embed .cx{max-width:1060px;padding-bottom:24px}
+html.embed .cx{max-width:none;padding-bottom:24px}
 html.embed .toc{background:#fffffff2;backdrop-filter:none}
 html.embed .case{box-shadow:0 1px 2px #1c1c1f0a,0 10px 30px -22px #1c1c1f40}
 html.embed .q li{background:#f6f5f1}
