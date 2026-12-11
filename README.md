@@ -1,0 +1,29 @@
+# Temario · Logística de Aprovisionamiento
+
+Materiales de cada unidad de trabajo, publicados con GitHub Pages para insertarlos en Moodle.
+
+## Activar Pages
+Settings → Pages → Source: **Deploy from a branch** → Branch: `main` / `/ (root)` → Save.
+
+La web queda en `https://albertosanchezedu.github.io/temario-loa/`.
+
+## Estructura
+```
+index.html                         Índice del temario
+img/                               Imágenes comunes (personaje de Alberto)
+ut6/cuaderno-ejercicios-parte1/    UT6 · Gestión de stocks · Cuaderno de ejercicios (parte 1)
+```
+
+## Meterlo en un libro de Moodle
+Moodle quita los estilos al pegar HTML, así que se inserta con un iframe (Código fuente del capítulo):
+
+```html
+<iframe src="https://albertosanchezedu.github.io/temario-loa/ut6/cuaderno-ejercicios-parte1/index.html"
+  title="UT6 · Cuaderno de ejercicios" style="width:100%;height:85vh;border:0;"></iframe>
+```
+
+## Añadir un material nuevo
+Crear `utX/<nombre>/index.html`, enlazarlo en `index.html` y hacer push a `main`. Se actualiza solo en Moodle.
+
+---
+Alberto Sánchez Cabanillas · Docente de Comercio y Marketing · CC BY-NC-ND 4.0
