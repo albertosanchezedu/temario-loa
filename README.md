@@ -27,3 +27,12 @@ Crear `utX/<nombre>/index.html`, enlazarlo en `index.html` y hacer push a `main`
 
 ---
 Alberto Sánchez Cabanillas · Docente de Comercio y Marketing · CC BY-NC-ND 4.0
+
+## PDF imprimible
+Cada cuaderno tiene su PDF (estilo de los apuntes) junto a su `index.html`, y el botón «Descargar PDF» de la cabecera lo enlaza.
+Si cambias los enunciados en `index.html`, regenera el PDF:
+
+```
+cd ut6/cuaderno-ejercicios-parte1/fuente && python3 build_pdf.py
+```
+(Necesita Python con Playwright: `pip install playwright && playwright install chromium`.)

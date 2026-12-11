@@ -79,6 +79,10 @@ html,body{overflow-x:clip}
 .cx .go:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px #5a1a08aa}
 .cx .go span{display:inline-block;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(4px)}}
+.cx .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cx .acts .go{margin-top:0}
+.cx .pdf{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1.5px solid #ffffffb3;color:#fff;font:700 16px/1 var(--fb);text-decoration:none;transition:background .2s,transform .2s}
+.cx .pdf:hover{background:#ffffff26;transform:translateY(-2px)}
 /* chips de casos */
 .cx .chips{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:linear-gradient(#ffffffd9,#ffffffb3);border:1px solid #ffffffe6;box-shadow:inset 0 1px #fff,0 0 0 1px #1c1c1f12,0 10px 24px -18px #1c1c1f4d;backdrop-filter:blur(8px);overflow-x:auto;scrollbar-width:none}
 .cx .chips::-webkit-scrollbar{display:none}
@@ -159,7 +163,7 @@ html.embed .q li{background:#f6f5f1}
   .cx .toc a i{width:34px;height:34px;font-size:15px;line-height:34px}
   .cx .toc{padding:4px 10px}.cx .navw{gap:6px}.cx .chips a{width:30px;height:30px;font-size:13px}
   .cx .chips{border-radius:16px}.cx .chips span{display:none}
-  .cx .go{margin-top:14px;padding:10px 18px;font-size:14px}
+  .cx .go{padding:10px 16px;font-size:14px}.cx .pdf{padding:9px 14px;font-size:14px}.cx .acts{margin-top:14px;gap:8px}
   .cx .case,.cx .block{scroll-margin-top:130px}
   .cx .case{padding:18px 16px;border-radius:16px}
   .cx .q li{grid-template-columns:24px 1fr;padding:8px 12px}
@@ -167,7 +171,7 @@ html.embed .q li{background:#f6f5f1}
   .cx .foot{flex-direction:column}
 }
 @media (max-width:380px){.cx .q.row{grid-template-columns:1fr 1fr}}
-@media print{.cx{background:#fff;max-width:none}.cx .navw,.cx .up,.cx .go{display:none}.cx .case{break-inside:avoid;box-shadow:none}}
+@media print{.cx{background:#fff;max-width:none}.cx .navw,.cx .up,.cx .acts,.cx .fab,.cx .sheet{display:none}.cx .case{break-inside:avoid;box-shadow:none}}
 </style>
 </head>
 <body style="margin:0;padding:20px 16px;background:#f6f5f1 fixed;background-image:radial-gradient(60vw 60vw at 0% 0%,rgba(207,224,203,.5),transparent 70%),radial-gradient(55vw 55vw at 100% 40%,rgba(227,216,250,.45),transparent 70%),radial-gradient(60vw 60vw at 30% 100%,rgba(251,220,194,.45),transparent 70%);background-attachment:fixed">
@@ -176,7 +180,7 @@ html.embed .q li{background:#f6f5f1}
 <header class="hero">
   <div class="ht"><p class="kicker">LOA · UT6 · Gestión de stocks</p>
   <h1>Cuaderno de ejercicios</h1>
-  <a class="go" href="#b1">Empezar <span>↓</span></a></div>
+  <div class="acts"><a class="go" href="#b1">Empezar <span>↓</span></a><a class="pdf" href="UT6_Cuaderno_ejercicios_Parte1.pdf" download target="_blank" rel="noopener">⤓ Descargar PDF</a></div></div>
   <div class="av"><img src="../../img/alberto-cuaderno.webp" alt="Alberto con su cuaderno de ejercicios" width="560" height="801"></div>
 </header>
 
