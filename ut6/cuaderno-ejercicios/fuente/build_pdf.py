@@ -70,7 +70,7 @@ td:first-child,th:first-child{{text-align:left;font-weight:700;background:#f3f1e
 
 
 doc = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>{CSS}</style></head><body>
-<header class="top"><div><p class="u">Unidad de trabajo 6 · Gestión de stocks</p><h1>Cuaderno de ejercicios.</h1>
+<header class="top"><div><p class="u">Unidad de trabajo 6</p><h1>Cuaderno de ejercicios.</h1>
 <p class="s">Logística de Aprovisionamiento</p></div>
 <img src="alberto-print.png" alt=""></header>
 {cuerpo}
