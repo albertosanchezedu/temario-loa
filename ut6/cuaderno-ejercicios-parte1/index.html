@@ -19,9 +19,9 @@
 
 /* portada */
 .cx .hero{background:linear-gradient(135deg,#ef8a3c 0%,#e06a1c 55%,#c9473a 100%);color:#fff;border-radius:28px;padding:0 40px;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px;min-height:220px}
-.cx .hero .ht{align-self:center;padding:40px 0 40px clamp(0px,2vw,30px)}
+.cx .hero .ht{align-self:center;padding:32px 0 32px clamp(0px,2vw,30px)}
 .cx .hero h1{font-size:clamp(38px,5vw,84px)}
-.cx .hero .av{position:relative;width:clamp(200px,15vw,270px);margin-right:16px;align-self:end}
+.cx .hero .av{position:relative;width:clamp(180px,13vw,240px);margin-right:16px;align-self:end}
 .cx .hero .av::before{content:"";position:absolute;left:-30%;right:-30%;top:5%;bottom:-20%;background:radial-gradient(closest-side,#ffd9b380,#ffb07a33 55%,transparent);pointer-events:none}
 .cx .hero .av::after{content:"";position:absolute;left:8%;right:8%;bottom:-14px;height:28px;background:radial-gradient(closest-side,#5a1a0866,transparent);pointer-events:none}
 .cx .hero .av img{position:relative;display:block;width:100%;height:auto;margin-top:18px}
@@ -31,7 +31,9 @@
 .cx .hero h1{font:700 clamp(38px,7vw,68px)/1 var(--fd);letter-spacing:-.035em;margin-top:8px}
 
 /* índice */
-.cx .toc{position:sticky;top:0;z-index:5;margin:22px 0 0;padding:8px;display:flex;flex-wrap:wrap;gap:6px;border-radius:999px;
+.cx .navw{position:sticky;top:0;z-index:5;margin:22px 0 0;display:grid;gap:8px;isolation:isolate}
+.cx .navw::before{content:"";position:absolute;z-index:-1;left:-6px;right:-6px;top:-40px;bottom:-14px;background:linear-gradient(#f6f5f1 82%,#f6f5f100);pointer-events:none}
+.cx .toc{padding:8px;display:flex;flex-wrap:wrap;gap:6px;border-radius:999px;
   background:linear-gradient(#ffffffd9,#ffffffb3);border:1px solid #ffffffe6;box-shadow:inset 0 1px #fff,0 0 0 1px #1c1c1f12,0 12px 30px -16px #1c1c1f4d;backdrop-filter:blur(8px)}
 .cx .toc a{white-space:nowrap;text-decoration:none;color:var(--text);font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;display:inline-flex;gap:8px;align-items:center}
 .cx .toc a:hover{background:#1c1c1f0d}
@@ -71,10 +73,36 @@
 .cx .foot a{color:inherit;text-decoration:none;border-bottom:1px solid #1c1c1f33}
 .cx .foot a:hover{color:var(--orange);border-color:var(--orange)}
 
+
+/* botón empezar */
+.cx .go{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:12px 22px;border-radius:999px;background:#fff;color:#c4501f;font:700 16px/1 var(--fb);text-decoration:none;box-shadow:0 10px 24px -12px #5a1a0899;transition:transform .2s,box-shadow .2s}
+.cx .go:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px #5a1a08aa}
+.cx .go span{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+/* chips de casos */
+.cx .chips{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:linear-gradient(#ffffffd9,#ffffffb3);border:1px solid #ffffffe6;box-shadow:inset 0 1px #fff,0 0 0 1px #1c1c1f12,0 10px 24px -18px #1c1c1f4d;backdrop-filter:blur(8px);overflow-x:auto;scrollbar-width:none}
+.cx .chips::-webkit-scrollbar{display:none}
+.cx .chips span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 6px 0 4px}
+.cx .chips a{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font:800 14px/1 var(--fd);color:color-mix(in srgb,var(--cc) 80%,black);background:color-mix(in srgb,var(--cc) 12%,white);border:1.5px solid color-mix(in srgb,var(--cc) 35%,transparent);transition:transform .15s,background .2s,color .2s}
+.cx .chips a:hover{transform:translateY(-2px)}
+.cx .chips a.on{background:var(--cc);color:#fff;border-color:var(--cc)}
+.cx .toc a{transition:background .2s}
+.cx .toc a.on{background:color-mix(in srgb,var(--cc) 14%,white)}
+/* destino resaltado y aparición */
+.cx .case{scroll-margin-top:140px;transition:box-shadow .3s}
+.cx .case.flash{animation:flash 1.4s ease}
+@keyframes flash{0%,100%{box-shadow:0 1px 2px #1c1c1f0a,0 20px 44px -30px #1c1c1f40}25%{box-shadow:0 0 0 4px color-mix(in srgb,var(--cc) 45%,transparent),0 20px 44px -24px #1c1c1f55}}
+.cx .block{scroll-margin-top:140px}
+html.js .cx .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+html.js .cx .reveal.in{opacity:1;transform:none}
+/* volver arriba */
+.cx .up{position:fixed;right:18px;bottom:18px;z-index:6;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;background:#1c1c1f;color:#fff;font:700 20px/1 var(--fb);box-shadow:0 12px 26px -12px #1c1c1fb0;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+.cx .up.show{opacity:1;transform:none;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){html.js .cx .reveal{opacity:1;transform:none;transition:none}.cx .go span{animation:none}.cx .case.flash{animation:none}}
 /* dentro de Moodle (iframe): sin fondo propio, se funde con la página */
 html.embed body{padding:clamp(12px,2vw,28px)!important}
 html.embed .cx{max-width:none;padding-bottom:24px}
-html.embed .toc{background:#fffffff2;backdrop-filter:none}
+html.embed .toc,html.embed .chips{background:#fffffff2;backdrop-filter:none}
 html.embed .case{box-shadow:0 1px 2px #1c1c1f0a,0 10px 30px -22px #1c1c1f40}
 html.embed .q li{background:#f6f5f1}
 @media (max-width:640px){
@@ -86,14 +114,18 @@ html.embed .q li{background:#f6f5f1}
   .cx .hero .av{width:min(118px,30vw);margin-right:8px}.cx .hero .av img{margin-top:20px}
   .cx .toc{flex-wrap:nowrap;justify-content:space-between;padding:6px 10px}
   .cx .toc a{padding:4px;font-size:0;gap:0}
-  .cx .toc a i{width:40px;height:40px;font-size:17px;line-height:40px}
+  .cx .toc a i{width:34px;height:34px;font-size:15px;line-height:34px}
+  .cx .toc{padding:4px 10px}.cx .navw{gap:6px}.cx .chips a{width:30px;height:30px;font-size:13px}
+  .cx .chips{border-radius:16px}.cx .chips span{display:none}
+  .cx .go{margin-top:14px;padding:10px 18px;font-size:14px}
+  .cx .case,.cx .block{scroll-margin-top:130px}
   .cx .case{padding:18px 16px;border-radius:16px}
   .cx .q li{grid-template-columns:24px 1fr;padding:8px 12px}
   .cx .bn{font-size:52px}.cx .bh{gap:12px}
   .cx .foot{flex-direction:column}
 }
 @media (max-width:380px){.cx .q.row{grid-template-columns:1fr 1fr}}
-@media print{.cx{background:#fff;max-width:none}.cx .toc{display:none}.cx .case{break-inside:avoid;box-shadow:none}}
+@media print{.cx{background:#fff;max-width:none}.cx .navw,.cx .up,.cx .go{display:none}.cx .case{break-inside:avoid;box-shadow:none}}
 </style>
 </head>
 <body style="margin:0;padding:20px 16px;background:#f6f5f1 fixed;background-image:radial-gradient(60vw 60vw at 0% 0%,rgba(207,224,203,.5),transparent 70%),radial-gradient(55vw 55vw at 100% 40%,rgba(227,216,250,.45),transparent 70%),radial-gradient(60vw 60vw at 30% 100%,rgba(251,220,194,.45),transparent 70%);background-attachment:fixed">
@@ -101,23 +133,25 @@ html.embed .q li{background:#f6f5f1}
 
 <header class="hero">
   <div class="ht"><p class="kicker">LOA · UT6 · Gestión de stocks</p>
-  <h1>Cuaderno de ejercicios</h1></div>
+  <h1>Cuaderno de ejercicios</h1>
+  <a class="go" href="#b1">Empezar <span>↓</span></a></div>
   <div class="av"><img src="../../img/alberto-cuaderno.webp" alt="Alberto con su cuaderno de ejercicios" width="560" height="801"></div>
 </header>
 
-<nav class="toc">
+<div class="navw"><nav class="toc">
   <a href="#b1" style="--cc:var(--orange)"><i>1</i>Tipos de stock</a>
   <a href="#b2" style="--cc:var(--navy)"><i>2</i>Diente de sierra</a>
   <a href="#b3" style="--cc:var(--green)"><i>3</i>Servicio y rotura</a>
   <a href="#b4" style="--cc:var(--purple)"><i>4</i>Costes</a>
   <a href="#b5" style="--cc:var(--pink)"><i>5</i>Clasificación ABC</a>
 </nav>
+<nav class="chips" aria-label="Casos"><span>Caso</span><a href="#c1" style="--cc:var(--orange)" data-b="1">1</a><a href="#c2" style="--cc:var(--orange)" data-b="1">2</a><a href="#c3" style="--cc:var(--orange)" data-b="1">3</a><a href="#c4" style="--cc:var(--navy)" data-b="2">4</a><a href="#c5" style="--cc:var(--navy)" data-b="2">5</a><a href="#c6" style="--cc:var(--navy)" data-b="2">6</a><a href="#c7" style="--cc:var(--navy)" data-b="2">7</a><a href="#c8" style="--cc:var(--green)" data-b="3">8</a><a href="#c9" style="--cc:var(--green)" data-b="3">9</a><a href="#c10" style="--cc:var(--green)" data-b="3">10</a><a href="#c11" style="--cc:var(--purple)" data-b="4">11</a><a href="#c12" style="--cc:var(--purple)" data-b="4">12</a><a href="#c13" style="--cc:var(--pink)" data-b="5">13</a><a href="#c14" style="--cc:var(--pink)" data-b="5">14</a><a href="#c15" style="--cc:var(--pink)" data-b="5">15</a></nav></div>
 
 <!-- 1 -->
 <section class="block" id="b1" style="--cc:var(--orange)">
   <div class="bh"><span class="bn">1</span><h2>Tipos de stock</h2></div>
 
-  <article class="case">
+  <article class="case" id="c1">
     <span class="cn">Caso 1</span>
     <h3>Las existencias de una pastelería</h3>
     <p>Una pastelería hace donuts. El trozo de masa del hueco lo vende aparte como «pan de leche». También compra cajas para envasar y refrescos que vende en el mostrador.</p>
@@ -131,7 +165,7 @@ html.embed .q li{background:#f6f5f1}
     </ol>
   </article>
 
-  <article class="case">
+  <article class="case" id="c2">
     <span class="cn">Caso 2</span>
     <h3>¿Stock normal o de seguridad?</h3>
     <p>Indica si cada situación es <b>stock normal</b> o <b>stock de seguridad</b>:</p>
@@ -144,7 +178,7 @@ html.embed .q li{background:#f6f5f1}
     </ol>
   </article>
 
-  <article class="case">
+  <article class="case" id="c3">
     <span class="cn">Caso 3</span>
     <h3>Las existencias de una fábrica de sillas</h3>
     <p>Desde el punto de vista contable, clasifica cada elemento como <b>mercadería, materia prima, otros aprovisionamientos, producto en curso, semiterminado o terminado</b>:</p>
@@ -163,7 +197,7 @@ html.embed .q li{background:#f6f5f1}
 <section class="block" id="b2" style="--cc:var(--navy)">
   <div class="bh"><span class="bn">2</span><h2>Diente de sierra</h2></div>
 
-  <article class="case ex">
+  <article class="case ex" id="ej2">
     <span class="cn">Ejemplo</span>
     <p>Un artículo vende <b>3.600 uds/año</b> y se piden <b>360 uds</b> cada vez. El proveedor tarda <b>5 días</b> (máximo <b>8</b>). Año de 360 días.</p>
     <ol class="q">
@@ -177,7 +211,7 @@ html.embed .q li{background:#f6f5f1}
     </ol>
   </article>
 
-  <article class="case">
+  <article class="case" id="c4">
     <span class="cn">Caso 4</span>
     <h3>Tienda de agua</h3>
     <p>Vende <b>7.200 botellas/año</b> y pide <b>800</b> cada vez. El proveedor tarda <b>5 días</b> (máximo <b>8</b>).</p>
@@ -191,14 +225,14 @@ html.embed .q li{background:#f6f5f1}
     </ol>
   </article>
 
-  <article class="case">
+  <article class="case" id="c5">
     <span class="cn">Caso 5</span>
     <h3>Mayorista</h3>
     <p>Vende <b>14.400 uds/año</b> y pide <b>800</b> cada vez. Plazo de entrega: <b>10 días</b> (máximo <b>14</b>).</p>
     <p>Calcula demanda diaria, stock de seguridad, punto de pedido, stock máximo, número de pedidos y tiempo entre pedidos.</p>
   </article>
 
-  <article class="case">
+  <article class="case" id="c6">
     <span class="cn">Caso 6</span>
     <h3>Fechas de pedido y entrega</h3>
     <p>Vende <b>14.400 uds/año</b> y pide <b>1.200</b> cada vez. El proveedor tarda <b>6 días</b> (máximo <b>8</b>). El día 0 llega un pedido y el stock está en el máximo.</p>
@@ -209,7 +243,7 @@ html.embed .q li{background:#f6f5f1}
     </ol>
   </article>
 
-  <article class="case">
+  <article class="case" id="c7">
     <span class="cn">Caso 7</span>
     <h3>Datos al revés y retraso del proveedor</h3>
     <p>Punto de pedido <b>500 uds</b>, stock de seguridad <b>100</b>, plazo de entrega <b>8 días</b>. Cada pedido es de <b>1.500 uds</b>.</p>
@@ -225,7 +259,7 @@ html.embed .q li{background:#f6f5f1}
 <section class="block" id="b3" style="--cc:var(--green)">
   <div class="bh"><span class="bn">3</span><h2>Nivel de servicio y rotura</h2></div>
 
-  <article class="case ex">
+  <article class="case ex" id="ej3">
     <span class="cn">Ejemplo</span>
     <p>Una tienda recibe pedidos por <b>200 uds</b>. Sirve <b>170</b> en plazo, <b>20</b> tarde (el cliente espera) y pierde <b>10</b> (el cliente no espera; margen 3 um/ud).</p>
     <ol class="q">
@@ -235,7 +269,7 @@ html.embed .q li{background:#f6f5f1}
     </ol>
   </article>
 
-  <article class="case">
+  <article class="case" id="c8">
     <span class="cn">Caso 8</span>
     <h3>Nivel de servicio en una tienda</h3>
     <p>La tienda abre con <b>10 uds</b>. El primer cliente compra 10; después llega otro que pide 2 y no puede atenderse. Calcula el nivel de servicio:</p>
@@ -245,7 +279,7 @@ html.embed .q li{background:#f6f5f1}
     </ol>
   </article>
 
-  <article class="case">
+  <article class="case" id="c9">
     <span class="cn">Caso 9</span>
     <h3>Demanda diferida</h3>
     <p>Una empresa vende <b>150.000 uds/año</b>. Por roturas, <b>20.000</b> se enviaron tarde y el resto en plazo.</p>
@@ -255,7 +289,7 @@ html.embed .q li{background:#f6f5f1}
     </ol>
   </article>
 
-  <article class="case">
+  <article class="case" id="c10">
     <span class="cn">Caso 10</span>
     <h3>Coste de rotura</h3>
     <p>Global SL vende su producto estrella a <b>300 um</b> con un <b>15 %</b> de margen. No puede atender un pedido de <b>2.000 uds</b> de AERO SA.</p>
@@ -271,7 +305,7 @@ html.embed .q li{background:#f6f5f1}
 <section class="block" id="b4" style="--cc:var(--purple)">
   <div class="bh"><span class="bn">4</span><h2>Costes de gestión del stock</h2></div>
 
-  <article class="case ex">
+  <article class="case ex" id="ej4">
     <span class="cn">Ejemplo</span>
     <p>Artículo con <b>C = 5 um</b>, <b>q = 10.000 uds/año</b>, <b>Q = 1.000 uds</b>, <b>SS = 100 uds</b>, <b>Cp = 30 um/pedido</b> y <b>Ca = 2 um/ud·año</b>.</p>
     <ol class="q">
@@ -283,7 +317,7 @@ html.embed .q li{background:#f6f5f1}
     </ol>
   </article>
 
-  <article class="case">
+  <article class="case" id="c11">
     <span class="cn">Caso 11</span>
     <h3>Coste total de gestión</h3>
     <p>Compra <b>14.400 uds/año</b> a <b>8 um/ud</b>. Pide <b>1.200</b> cada vez, SS de <b>100 uds</b>, cada pedido cuesta <b>40 um</b> y almacenar una unidad un año <b>2,50 um</b>.</p>
@@ -295,7 +329,7 @@ html.embed .q li{background:#f6f5f1}
     </ol>
   </article>
 
-  <article class="case">
+  <article class="case" id="c12">
     <span class="cn">Caso 12</span>
     <h3>¿Pedir 500 o 1.000 unidades?</h3>
     <p>Vende <b>6.000 uds/año</b> que compra a <b>12 um</b>. Cada pedido cuesta <b>25 um</b>, almacenar una unidad un año <b>1,80 um</b> y SS de <b>50 uds</b>.</p>
@@ -311,7 +345,7 @@ html.embed .q li{background:#f6f5f1}
 <section class="block" id="b5" style="--cc:var(--pink)">
   <div class="bh"><span class="bn">5</span><h2>Clasificación ABC</h2></div>
 
-  <article class="case ex">
+  <article class="case ex" id="ej5">
     <span class="cn">Ejemplo</span>
     <p>Un almacén tiene 4 artículos. Calcula el valor anual de cada uno, los % y acumulados, y clasifícalos en A, B y C.</p>
     <div class="tw"><table>
@@ -321,7 +355,7 @@ html.embed .q li{background:#f6f5f1}
     </table></div>
   </article>
 
-  <article class="case">
+  <article class="case" id="c13">
     <span class="cn">Caso 13</span>
     <h3>ABC de 10 artículos</h3>
     <p>Clasifica las 10 referencias en A, B y C.</p>
@@ -332,7 +366,7 @@ html.embed .q li{background:#f6f5f1}
     </table></div>
   </article>
 
-  <article class="case">
+  <article class="case" id="c14">
     <span class="cn">Caso 14</span>
     <h3>ABC de 9 referencias</h3>
     <p>Clasifica en A, B y C y completa la tabla con los % acumulados.</p>
@@ -343,7 +377,7 @@ html.embed .q li{background:#f6f5f1}
     </table></div>
   </article>
 
-  <article class="case">
+  <article class="case" id="c15">
     <span class="cn">Caso 15</span>
     <h3>ABC y decisión</h3>
     <div class="tw"><table>
@@ -359,8 +393,33 @@ html.embed .q li{background:#f6f5f1}
   </article>
 </section>
 
+<button class="up" type="button" aria-label="Volver arriba">↑</button>
 <footer class="foot"><a href="https://albertoideando.com" target="_blank" rel="noopener">Alberto Sánchez Cabanillas · Docente de Comercio y Marketing</a><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es" target="_blank" rel="noopener license">CC BY-NC-ND 4.0</a></footer>
 
 </div>
+<script>
+(function(){
+var d=document,R=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+d.documentElement.classList.add('js');
+var cx=d.querySelector('.cx'),nav=d.querySelector('.navw');
+function off(){return nav.getBoundingClientRect().height+18}
+function go(el){var y=el.getBoundingClientRect().top+window.scrollY-off();window.scrollTo({top:y,behavior:R?'auto':'smooth'});
+  if(el.classList.contains('case')){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+  history.replaceState(null,'','#'+el.id)}
+d.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(ev){var t=d.getElementById(a.getAttribute('href').slice(1));if(t){ev.preventDefault();t.classList.add('in');go(t)}})});
+var up=d.querySelector('.up');up.addEventListener('click',function(){window.scrollTo({top:0,behavior:R?'auto':'smooth'})});
+// aparición al desplazar
+var cards=d.querySelectorAll('.case,.bh');cards.forEach(function(c){c.classList.add('reveal')});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});cards.forEach(function(c){io.observe(c)})}else cards.forEach(function(c){c.classList.add('in')});
+// marcar bloque y caso activos
+var chips=d.querySelectorAll('.chips a'),tocs=d.querySelectorAll('.toc a'),cases=d.querySelectorAll('.case'),strip=d.querySelector('.chips');
+function spy(){var y=off()+40,cur=null;cases.forEach(function(c){if(c.getBoundingClientRect().top<=y)cur=c});
+  var b=cur?cur.closest('.block').id:'b1';tocs.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+b)});
+  chips.forEach(function(a){var on=cur&&a.getAttribute('href')==='#'+cur.id;a.classList.toggle('on',on);if(on&&a.dataset.ln!=='1'){chips.forEach(function(x){x.dataset.ln=''});a.dataset.ln='1';var l=a.offsetLeft-strip.clientWidth/2+16;strip.scrollTo({left:l,behavior:R?'auto':'smooth'})}});
+  up.classList.toggle('show',window.scrollY>500)}
+window.addEventListener('scroll',spy,{passive:true});spy();
+if(location.hash){var t=d.getElementById(location.hash.slice(1));if(t)setTimeout(function(){t.classList.add('in');go(t)},300)}
+})();
+</script>
 </body>
 </html>

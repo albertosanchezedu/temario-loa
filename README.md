@@ -19,7 +19,7 @@ Moodle quita los estilos al pegar HTML, así que se inserta con un iframe (Códi
 
 ```html
 <iframe src="https://albertosanchezedu.github.io/temario-loa/ut6/cuaderno-ejercicios-parte1/index.html"
-  title="UT6 · Cuaderno de ejercicios" style="width:100%;height:85vh;border:0;"></iframe>
+  title="UT6 · Cuaderno de ejercicios" style="width:100%;height:92vh;border:0;border-radius:28px;display:block;"></iframe>
 ```
 
 ## Añadir un material nuevo
