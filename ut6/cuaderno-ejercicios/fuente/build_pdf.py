@@ -34,7 +34,8 @@ CSS = f"""
 *{{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 body{{margin:0;font-family:InterW,Inter,sans-serif;font-size:11pt;line-height:1.47;color:#2a2a2f}}
 h1,h2,h3,p,ol{{margin:0;padding:0}}
-.top{{display:grid;grid-template-columns:1fr auto;align-items:end;gap:10mm;border-bottom:1px solid #1c1c1f1f;padding-bottom:3mm;margin-bottom:6mm}}
+.top{{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6mm;border-bottom:1px solid #1c1c1f1f;padding-bottom:0;margin-bottom:6mm}}
+.top>div{{padding-bottom:3mm}}
 .top .u{{font:700 15pt/1.2 Bricolage,sans-serif;color:#2f2f35}}
 .top h1{{font:800 36pt/1.08 Bricolage,sans-serif;letter-spacing:-.02em;color:#e06a1c;margin:0 0 1mm;white-space:nowrap}}
 .top .s{{color:#5d5d66;font-size:11pt}}
