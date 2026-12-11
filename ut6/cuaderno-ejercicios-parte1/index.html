@@ -31,9 +31,7 @@
 .cx .hero h1{font:700 clamp(38px,7vw,68px)/1 var(--fd);letter-spacing:-.035em;margin-top:8px}
 
 /* índice */
-.cx .navw{position:sticky;top:0;z-index:5;margin:22px 0 0;display:grid;gap:8px;isolation:isolate}
-.cx .navw::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);right:calc(50% - 50vw);top:-40px;bottom:-16px;background:linear-gradient(#f6f5f1f2 80%,#f6f5f100);pointer-events:none;opacity:0;transition:opacity .25s}
-.cx .navw.stuck::before{opacity:1}
+.cx .navw{position:sticky;top:10px;z-index:5;margin:22px 0 0}
 html,body{overflow-x:clip}
 .cx .toc{padding:8px;display:flex;flex-wrap:wrap;gap:6px;border-radius:999px;
   background:linear-gradient(#ffffffd9,#ffffffb3);border:1px solid #ffffffe6;box-shadow:inset 0 1px #fff,0 0 0 1px #1c1c1f12,0 12px 30px -16px #1c1c1f4d;backdrop-filter:blur(8px)}
@@ -106,8 +104,7 @@ html.js .cx .reveal.in{opacity:1;transform:none}
 .cx .fab,.cx .sheet{display:none}
 @media (max-width:640px){
   .cx .navw{position:static}
-  .cx .navw::before{display:none}
-  .cx .case,.cx .block{scroll-margin-top:16px!important}
+    .cx .case,.cx .block{scroll-margin-top:16px!important}
   .cx .fab{display:flex;position:fixed;left:50%;bottom:16px;z-index:7;transform:translate(-50%,16px);opacity:0;pointer-events:none;align-items:center;gap:8px;height:46px;padding:0 20px;border:0;border-radius:999px;background:#1c1c1f;color:#fff;font:700 15px/1 var(--fb);box-shadow:0 12px 26px -12px #1c1c1fb0;transition:opacity .3s,transform .3s;cursor:pointer}
   .cx .fab.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
   .cx .fab b{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:var(--cc,#ef8a3c);font:800 13px/1 var(--fd)}
@@ -118,10 +115,28 @@ html.js .cx .reveal.in{opacity:1;transform:none}
   .cx .sheet a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font:800 16px/1 var(--fd);color:color-mix(in srgb,var(--cc) 80%,black);background:color-mix(in srgb,var(--cc) 12%,white);border:1.5px solid color-mix(in srgb,var(--cc) 35%,transparent)}
   .cx .sheet a.on{background:var(--cc);color:#fff}
 }
+
+/* barra única: bloques con sus casos dentro */
+.cx .bar{display:flex;align-items:stretch;gap:6px;padding:6px;border-radius:22px;background:#fffffff5;border:1px solid #ffffffe6;box-shadow:inset 0 1px #fff,0 0 0 1px #1c1c1f12,0 14px 34px -20px #1c1c1f59;backdrop-filter:blur(8px);overflow-x:auto;scrollbar-width:none}
+.cx .bar::-webkit-scrollbar{display:none}
+.cx .grp{flex:1 1 auto;display:flex;flex-direction:column;gap:7px;padding:9px 12px 10px;border-radius:16px;transition:background .25s}
+.cx .grp+.grp{position:relative}
+.cx .grp+.grp::before{content:"";position:absolute;left:-4px;top:14px;bottom:14px;width:1px;background:#1c1c1f14}
+.cx .grp.on{background:color-mix(in srgb,var(--cc) 11%,white)}
+.cx .grp.on::before,.cx .grp.on+.grp::before{opacity:0}
+.cx .gt{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text);font:700 14px/1.1 var(--fb);white-space:nowrap}
+.cx .gt i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--cc);color:#fff;font:800 12px/22px var(--fd);font-style:normal;text-align:center}
+.cx .gt:hover span{color:color-mix(in srgb,var(--cc) 80%,black)}
+.cx .cs{display:flex;gap:5px}
+.cx .cs a{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font:800 13px/1 var(--fd);color:color-mix(in srgb,var(--cc) 80%,black);background:#fff;border:1.5px solid color-mix(in srgb,var(--cc) 35%,transparent);transition:transform .15s,background .2s,color .2s}
+.cx .cs a:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--cc) 14%,white)}
+.cx .cs a.on{background:var(--cc);color:#fff;border-color:var(--cc)}
+@media (max-width:1100px){.cx .gt span{display:none}.cx .grp{flex:1 1 auto;align-items:flex-start}}
+@media (max-width:640px){.cx .bar{border-radius:18px;flex-wrap:wrap;overflow:visible;gap:4px}.cx .grp{flex:1 1 auto;padding:8px 8px 9px}.cx .grp+.grp::before{display:none}.cx .cs a{width:32px;height:32px}}
 /* dentro de Moodle (iframe): sin fondo propio, se funde con la página */
 html.embed body{padding:clamp(12px,2vw,28px)!important}
 html.embed .cx{max-width:none;padding-bottom:24px}
-html.embed .toc,html.embed .chips{background:#fffffff2;backdrop-filter:none}
+html.embed .bar{background:#fffffff2;backdrop-filter:none}
 html.embed .case{box-shadow:0 1px 2px #1c1c1f0a,0 10px 30px -22px #1c1c1f40}
 html.embed .q li{background:#f6f5f1}
 @media (max-width:640px){
@@ -157,14 +172,7 @@ html.embed .q li{background:#f6f5f1}
   <div class="av"><img src="../../img/alberto-cuaderno.webp" alt="Alberto con su cuaderno de ejercicios" width="560" height="801"></div>
 </header>
 
-<div class="navw"><nav class="toc">
-  <a href="#b1" style="--cc:var(--orange)"><i>1</i>Tipos de stock</a>
-  <a href="#b2" style="--cc:var(--navy)"><i>2</i>Diente de sierra</a>
-  <a href="#b3" style="--cc:var(--green)"><i>3</i>Servicio y rotura</a>
-  <a href="#b4" style="--cc:var(--purple)"><i>4</i>Costes</a>
-  <a href="#b5" style="--cc:var(--pink)"><i>5</i>Clasificación ABC</a>
-</nav>
-<nav class="chips" aria-label="Casos"><span>Caso</span><a href="#c1" style="--cc:var(--orange)" data-b="1">1</a><a href="#c2" style="--cc:var(--orange)" data-b="1">2</a><a href="#c3" style="--cc:var(--orange)" data-b="1">3</a><a href="#c4" style="--cc:var(--navy)" data-b="2">4</a><a href="#c5" style="--cc:var(--navy)" data-b="2">5</a><a href="#c6" style="--cc:var(--navy)" data-b="2">6</a><a href="#c7" style="--cc:var(--navy)" data-b="2">7</a><a href="#c8" style="--cc:var(--green)" data-b="3">8</a><a href="#c9" style="--cc:var(--green)" data-b="3">9</a><a href="#c10" style="--cc:var(--green)" data-b="3">10</a><a href="#c11" style="--cc:var(--purple)" data-b="4">11</a><a href="#c12" style="--cc:var(--purple)" data-b="4">12</a><a href="#c13" style="--cc:var(--pink)" data-b="5">13</a><a href="#c14" style="--cc:var(--pink)" data-b="5">14</a><a href="#c15" style="--cc:var(--pink)" data-b="5">15</a></nav></div>
+<div class="navw"><nav class="bar" aria-label="Bloques y casos"><div class="grp" style="--cc:var(--orange)"><a class="gt" href="#b1"><i>1</i><span>Tipos de stock</span></a><span class="cs"><a href="#c1">1</a><a href="#c2">2</a><a href="#c3">3</a></span></div><div class="grp" style="--cc:var(--navy)"><a class="gt" href="#b2"><i>2</i><span>Diente de sierra</span></a><span class="cs"><a href="#c4">4</a><a href="#c5">5</a><a href="#c6">6</a><a href="#c7">7</a></span></div><div class="grp" style="--cc:var(--green)"><a class="gt" href="#b3"><i>3</i><span>Servicio y rotura</span></a><span class="cs"><a href="#c8">8</a><a href="#c9">9</a><a href="#c10">10</a></span></div><div class="grp" style="--cc:var(--purple)"><a class="gt" href="#b4"><i>4</i><span>Costes</span></a><span class="cs"><a href="#c11">11</a><a href="#c12">12</a></span></div><div class="grp" style="--cc:var(--pink)"><a class="gt" href="#b5"><i>5</i><span>Clasificación ABC</span></a><span class="cs"><a href="#c13">13</a><a href="#c14">14</a><a href="#c15">15</a></span></div></nav></div>
 
 <!-- 1 -->
 <section class="block" id="b1" style="--cc:var(--orange)">
@@ -424,7 +432,8 @@ var d=document,R=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 d.documentElement.classList.add('js');
 var cx=d.querySelector('.cx'),nav=d.querySelector('.navw');
 var sheet=d.querySelector('.sheet'),fab=d.querySelector('.fab'),mob=window.matchMedia('(max-width:640px)');
-d.querySelectorAll('.chips a').forEach(function(a){sheet.querySelector('div').appendChild(a.cloneNode(true))});
+d.querySelectorAll('.cs a').forEach(function(a){var g=a.closest('.grp');a=a.cloneNode(true);a.style.setProperty('--cc',g.style.getPropertyValue('--cc'));sheet.querySelector('div').appendChild(a)});
+if(0)d.querySelectorAll('.cs a').forEach(function(a){sheet.querySelector('div').appendChild(a.cloneNode(true))});
 fab.addEventListener('click',function(e){e.stopPropagation();sheet.classList.toggle('open')});
 d.addEventListener('click',function(e){if(!sheet.contains(e.target))sheet.classList.remove('open')});
 d.addEventListener('keydown',function(e){if(e.key==='Escape')sheet.classList.remove('open')});
@@ -438,10 +447,10 @@ var up=d.querySelector('.up');up.addEventListener('click',function(){window.scro
 var cards=d.querySelectorAll('.case,.bh');cards.forEach(function(c){c.classList.add('reveal')});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});cards.forEach(function(c){io.observe(c)})}else cards.forEach(function(c){c.classList.add('in')});
 // marcar bloque y caso activos
-var chips=d.querySelectorAll('.chips a'),sch=sheet.querySelectorAll('a'),tocs=d.querySelectorAll('.toc a'),cases=d.querySelectorAll('.case'),strip=d.querySelector('.chips');
+var chips=d.querySelectorAll('.cs a'),sch=sheet.querySelectorAll('a'),grps=d.querySelectorAll('.grp'),cases=d.querySelectorAll('.case'),strip=d.querySelector('.bar');
 function spy(){var y=off()+40,cur=null;cases.forEach(function(c){if(c.getBoundingClientRect().top<=y)cur=c});
-  var b=cur?cur.closest('.block').id:'b1';tocs.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+b)});
-  chips.forEach(function(a){var on=cur&&a.getAttribute('href')==='#'+cur.id;a.classList.toggle('on',on);if(on&&a.dataset.ln!=='1'){chips.forEach(function(x){x.dataset.ln=''});a.dataset.ln='1';var l=a.offsetLeft-strip.clientWidth/2+16;strip.scrollTo({left:l,behavior:R?'auto':'smooth'})}});
+  var b=cur?cur.closest('.block').id:'b1';grps.forEach(function(g){g.classList.toggle('on',g.querySelector('.gt').getAttribute('href')==='#'+b)});
+  chips.forEach(function(a){var on=cur&&a.getAttribute('href')==='#'+cur.id;a.classList.toggle('on',on);if(on&&a.dataset.ln!=='1'){chips.forEach(function(x){x.dataset.ln=''});a.dataset.ln='1';var g=a.closest('.grp'),l=g.offsetLeft-strip.clientWidth/2+g.offsetWidth/2;strip.scrollTo({left:l,behavior:R?'auto':'smooth'})}});
   sch.forEach(function(a){a.classList.toggle('on',cur&&a.getAttribute('href')==='#'+cur.id)});
   if(cur){fab.querySelector('b').textContent=cur.id.slice(1)>0?cur.id.slice(1):'Ej';fab.style.setProperty('--cc',getComputedStyle(cur).getPropertyValue('--cc'))}
   var past=nav.getBoundingClientRect().bottom<0;fab.classList.toggle('show',past);
