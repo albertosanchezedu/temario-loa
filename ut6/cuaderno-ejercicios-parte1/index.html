@@ -19,7 +19,10 @@
 /* portada */
 .cx .hero{background:linear-gradient(135deg,#ef8a3c 0%,#e06a1c 55%,#c9473a 100%);color:#fff;border-radius:28px;padding:0 40px;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px;min-height:220px}
 .cx .hero .ht{align-self:center;padding:40px 0}
-.cx .hero img{display:block;width:190px;height:auto;margin-right:10px}
+.cx .hero .av{position:relative;width:200px;margin-right:16px;align-self:end}
+.cx .hero .av::before{content:"";position:absolute;left:-30%;right:-30%;top:5%;bottom:-20%;background:radial-gradient(closest-side,#ffd9b380,#ffb07a33 55%,transparent);pointer-events:none}
+.cx .hero .av::after{content:"";position:absolute;left:8%;right:8%;bottom:-14px;height:28px;background:radial-gradient(closest-side,#5a1a0866,transparent);pointer-events:none}
+.cx .hero .av img{position:relative;display:block;width:100%;height:auto;margin-top:18px}
 .cx .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 420px at 10% 0%,#ffffff2e,transparent 70%),radial-gradient(380px 380px at 100% 100%,#0000001a,transparent 70%);pointer-events:none}
 .cx .hero>*{position:relative}
 .cx .kicker{letter-spacing:.12em;text-transform:uppercase;font-size:13px;font-weight:600;opacity:.92}
@@ -72,7 +75,7 @@
   .cx .hero .ht{padding:24px 0}
   .cx .kicker{font-size:11px;letter-spacing:.1em}
   .cx .hero h1{font-size:clamp(30px,9vw,40px)}
-  .cx .hero img{width:min(120px,30vw);margin:0}
+  .cx .hero .av{width:min(118px,30vw);margin-right:8px}.cx .hero .av img{margin-top:20px}
   .cx .toc{flex-wrap:nowrap;justify-content:space-between;padding:6px 10px}
   .cx .toc a{padding:4px;font-size:0;gap:0}
   .cx .toc a i{width:40px;height:40px;font-size:17px;line-height:40px}
@@ -91,7 +94,7 @@
 <header class="hero">
   <div class="ht"><p class="kicker">LOA · UT6 · Gestión de stocks</p>
   <h1>Cuaderno de ejercicios</h1></div>
-  <img src="../../img/alberto-cuaderno.png" alt="Alberto con su cuaderno">
+  <div class="av"><img src="../../img/alberto-cuaderno.webp" alt="Alberto con su cuaderno de ejercicios" width="560" height="801"></div>
 </header>
 
 <nav class="toc">
