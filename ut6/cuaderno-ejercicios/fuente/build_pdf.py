@@ -37,9 +37,9 @@ h1,h2,h3,p,ol{{margin:0;padding:0}}
 .top{{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6mm;border-bottom:1px solid #1c1c1f1f;padding-bottom:0;margin-bottom:6mm}}
 .top>div{{padding-bottom:3mm}}
 .top .u{{font:700 15pt/1.2 Bricolage,sans-serif;color:#2f2f35}}
-.top h1{{font:800 36pt/1.08 Bricolage,sans-serif;letter-spacing:-.02em;color:#e06a1c;margin:0 0 1mm;white-space:nowrap}}
+.top h1{{font:800 40pt/1.02 Bricolage,sans-serif;letter-spacing:-.02em;color:#e06a1c;margin:.5mm 0 2mm;white-space:nowrap}}
 .top .s{{color:#5d5d66;font-size:11pt}}
-.top img{{width:22.5mm;display:block}}
+.top img{{width:31mm;display:block}}
 .intro{{background:#f6f5f1;border-radius:3mm;padding:3mm 4mm;font-size:9.6pt;color:#2f2f35;margin-bottom:5mm}}
 .block{{margin-top:7mm}}
 .block:first-of-type{{margin-top:0}}
@@ -71,7 +71,7 @@ td:first-child,th:first-child{{text-align:left;font-weight:700;background:#f3f1e
 
 
 doc = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>{CSS}</style></head><body>
-<header class="top"><div><p class="u">Unidad de trabajo 6</p><h1>Cuaderno de ejercicios.</h1>
+<header class="top"><div><p class="u">Unidad de trabajo 6</p><h1>Cuaderno<br>de ejercicios.</h1>
 <p class="s">Logística de Aprovisionamiento</p></div>
 <img src="alberto-print.png" alt=""></header>
 {cuerpo}
